@@ -7,7 +7,9 @@
     "demo": "node demo-runner.js",
     "scan": "node demo-runner.js scan",
     "inspect": "node demo-runner.js inspect",
-    "generate": "node demo-runner.js generate"
+    "generate": "node demo-runner.js generate",
+    "dashboard": "node dashboard-server.js",
+    "start": "node dashboard-server.js"
   },
   "bin": {
     "demo-runner": "./demo-runner.js"
@@ -26,8 +28,9 @@
   "homepage": "https://github.com/AntoniusKonovalov/web-promo-automation#readme",
   "dependencies": {
     "@playwright/test": "^1.55.1",
-    "chalk": "^5.6.2",
+    "chalk": "^4.1.2",
     "commander": "^14.0.1",
+    "express": "^5.1.0",
     "playwright": "^1.55.1"
   }
 }

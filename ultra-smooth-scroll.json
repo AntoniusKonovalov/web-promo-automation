@@ -1,0 +1,111 @@
+{
+  "baseUrl": "https://your-business.net/",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "video": {
+    "size": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "/",
+      "description": "Navigate to homepage"
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Wait for page to fully load"
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 0 },
+      "description": "Ensure we start at the top"
+    },
+    {
+      "action": "wait",
+      "value": 2000,
+      "description": "Pause at top"
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - part 1",
+      "delay": 1000
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - part 2",
+      "delay": 1000
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - part 3",
+      "delay": 1000
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - part 4",
+      "delay": 1000
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - part 5",
+      "delay": 1000
+    },
+    {
+      "action": "scroll",
+      "value": {
+        "x": 0,
+        "y": 800,
+        "smooth": true,
+        "duration": 3000
+      },
+      "description": "Smooth scroll down - final part",
+      "delay": 1000
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Pause at bottom to show content"
+    },
+    {
+      "action": "screenshot",
+      "value": "ultra-smooth-final.png",
+      "description": "Take final screenshot"
+    }
+  ]
+}

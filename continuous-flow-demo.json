@@ -1,0 +1,53 @@
+{
+  "baseUrl": "https://your-business.net/",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "video": {
+    "size": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "/",
+      "description": "Navigate to homepage"
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Wait for page to fully load"
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 0 },
+      "description": "Ensure we start at the top"
+    },
+    {
+      "action": "wait",
+      "value": 2000,
+      "description": "Pause at top to show beginning"
+    },
+    {
+      "action": "continuous-scroll",
+      "value": {
+        "duration": 20000,
+        "speed": 1.5
+      },
+      "description": "Continuous smooth scroll from top to bottom - 20 seconds"
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Pause at bottom to show final content"
+    },
+    {
+      "action": "screenshot",
+      "value": "continuous-flow-final.png",
+      "description": "Take final screenshot"
+    }
+  ]
+}

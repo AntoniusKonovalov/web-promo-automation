@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Promo Demo Runner - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .controls {
+            padding: 40px;
+        }
+
+        .control-group {
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .control-group:nth-child(1) { animation-delay: 0.1s; }
+        .control-group:nth-child(2) { animation-delay: 0.2s; }
+        .control-group:nth-child(3) { animation-delay: 0.3s; }
+        .control-group:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #374151;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .input-group:hover {
+            border-color: #e0e7ff;
+            background: #f1f5f9;
+        }
+
+        input[type="url"], input[type="number"], input[type="text"] {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            padding: 8px 0;
+            outline: none;
+            color: #374151;
+        }
+
+        .speed-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .speed-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .speed-display {
+            background: #4f46e5;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 18px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(107, 114, 128, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status h3 {
+            color: #0ea5e9;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: #e0f2fe;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #0284c7);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .file-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-path {
+            flex: 1;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            color: #374151;
+            outline: none;
+        }
+
+        .browse-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .browse-btn:hover {
+            background: #4338ca;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 10px; }
+            .controls { padding: 20px; }
+            .button-group { flex-direction: column; }
+            .btn { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <div class="header">
+                <h1>🎬 Demo Runner</h1>
+                <p>Create professional website walkthroughs with ease</p>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>🌐 Website URL</label>
+                    <div class="input-group">
+                        <input type="url" id="websiteUrl" placeholder="https://your-website.com" value="https://your-business.net/">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>⚡ Scroll Speed</label>
+                    <div class="input-group">
+                        <input type="range" class="speed-slider" id="scrollSpeed" min="0.5" max="3" step="0.1" value="1.5">
+                        <div class="speed-display" id="speedDisplay">1.5x</div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>⏱️ Duration (seconds)</label>
+                    <div class="input-group">
+                        <input type="number" id="duration" min="5" max="60" value="20" placeholder="20">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>💾 Export Location</label>
+                    <div class="input-group file-selector">
+                        <input type="text" class="file-path" id="exportPath" placeholder="Choose export location..." readonly>
+                        <button class="browse-btn" onclick="selectExportPath()">Browse</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="runDemo()">
+                            🚀 Run Demo
+                        </button>
+                        <button class="btn btn-secondary" onclick="openInspector()">
+                            🔍 Inspector Mode
+                        </button>
+                    </div>
+                </div>
+
+                <div class="status" id="status">
+                    <h3>Status</h3>
+                    <div id="statusText">Ready to run demo...</div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update speed display
+        document.getElementById('scrollSpeed').addEventListener('input', function() {
+            document.getElementById('speedDisplay').textContent = this.value + 'x';
+        });
+
+        async function selectExportPath() {
+            try {
+                const response = await fetch('/api/select-path', {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                if (data.path) {
+                    document.getElementById('exportPath').value = data.path;
+                }
+            } catch (error) {
+                console.error('Error selecting path:', error);
+                // Fallback to desktop
+                document.getElementById('exportPath').value = 'Desktop';
+            }
+        }
+
+        async function runDemo() {
+            const url = document.getElementById('websiteUrl').value;
+            const speed = parseFloat(document.getElementById('scrollSpeed').value);
+            const duration = parseInt(document.getElementById('duration').value) * 1000;
+            const exportPath = document.getElementById('exportPath').value || 'Desktop';
+
+            if (!url) {
+                alert('Please enter a website URL');
+                return;
+            }
+
+            const status = document.getElementById('status');
+            const statusText = document.getElementById('statusText');
+            const progressBar = document.getElementById('progressBar');
+            const runBtn = document.querySelector('.btn-primary');
+
+            status.classList.add('show');
+            statusText.textContent = 'Starting demo...';
+            runBtn.disabled = true;
+            runBtn.textContent = '🎬 Running...';
+
+            try {
+                const response = await fetch('/api/run-demo', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        url,
+                        speed,
+                        duration,
+                        exportPath
+                    })
+                });
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n').filter(line => line.trim());
+
+                    for (const line of lines) {
+                        try {
+                            const data = JSON.parse(line);
+                            if (data.status) {
+                                statusText.textContent = data.status;
+                            }
+                            if (data.progress) {
+                                progressBar.style.width = data.progress + '%';
+                            }
+                            if (data.complete) {
+                                statusText.textContent = `✅ Demo complete! Video saved to: ${data.videoPath}`;
+                                progressBar.style.width = '100%';
+                            }
+                        } catch (e) {
+                            // Ignore non-JSON lines
+                        }
+                    }
+                }
+            } catch (error) {
+                statusText.textContent = '❌ Error: ' + error.message;
+            } finally {
+                runBtn.disabled = false;
+                runBtn.textContent = '🚀 Run Demo';
+            }
+        }
+
+        async function openInspector() {
+            const url = document.getElementById('websiteUrl').value;
+            if (!url) {
+                alert('Please enter a website URL');
+                return;
+            }
+
+            try {
+                await fetch('/api/inspect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url })
+                });
+            } catch (error) {
+                console.error('Error opening inspector:', error);
+            }
+        }
+
+        // Set default export path to Desktop
+        window.addEventListener('load', function() {
+            document.getElementById('exportPath').value = 'Desktop';
+        });
+    </script>
+</body>
+</html>

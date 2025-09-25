@@ -1,0 +1,111 @@
+{
+  "baseUrl": "https://your-business.net/",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "video": {
+    "size": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "/",
+      "description": "Navigate to homepage"
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Wait for page to fully load"
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 0 },
+      "description": "Ensure we start at the top"
+    },
+    {
+      "action": "wait",
+      "value": 2000,
+      "description": "Pause at top"
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 1",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 2",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 3",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 4",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 5",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 6",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 7",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 8",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 9",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - section 10",
+      "delay": 1500
+    },
+    {
+      "action": "scroll",
+      "value": { "x": 0, "y": 300 },
+      "description": "Scroll down slowly - final section",
+      "delay": 1500
+    },
+    {
+      "action": "wait",
+      "value": 3000,
+      "description": "Pause at bottom to show content"
+    },
+    {
+      "action": "screenshot",
+      "value": "smooth-scroll-final.png",
+      "description": "Take final screenshot"
+    }
+  ]
+}

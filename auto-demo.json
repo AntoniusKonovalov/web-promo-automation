@@ -1,0 +1,114 @@
+{
+  "baseUrl": "https://your-business.net/",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "video": {
+    "size": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "steps": [
+    {
+      "action": "navigate",
+      "url": "/",
+      "description": "Navigate to homepage"
+    },
+    {
+      "action": "wait",
+      "value": 2000,
+      "description": "Wait for page load"
+    },
+    {
+      "action": "scroll",
+      "selector": "[data-slot=\"button\"]",
+      "description": "Scroll to עברית",
+      "delay": 1000
+    },
+    {
+      "action": "hover",
+      "selector": "[data-slot=\"button\"]",
+      "description": "Hover over עברית",
+      "delay": 500
+    },
+    {
+      "action": "click",
+      "selector": "[data-slot=\"button\"]",
+      "description": "Click עברית",
+      "options": {
+        "waitForSelector": true
+      },
+      "delay": 2000
+    },
+    {
+      "action": "scroll",
+      "selector": ".btn-primary.text-xs",
+      "description": "Scroll to קבע תור",
+      "delay": 1000
+    },
+    {
+      "action": "hover",
+      "selector": ".btn-primary.text-xs",
+      "description": "Hover over קבע תור",
+      "delay": 500
+    },
+    {
+      "action": "click",
+      "selector": ".btn-primary.text-xs",
+      "description": "Click קבע תור",
+      "options": {
+        "waitForSelector": true
+      },
+      "delay": 2000
+    },
+    {
+      "action": "scroll",
+      "selector": ".btn-primary.w-full",
+      "description": "Scroll to SCHEDULE NOW",
+      "delay": 1000
+    },
+    {
+      "action": "hover",
+      "selector": ".btn-primary.w-full",
+      "description": "Hover over SCHEDULE NOW",
+      "delay": 500
+    },
+    {
+      "action": "click",
+      "selector": ".btn-primary.w-full",
+      "description": "Click SCHEDULE NOW",
+      "options": {
+        "waitForSelector": true
+      },
+      "delay": 2000
+    },
+    {
+      "action": "scroll",
+      "selector": ".text-2xl",
+      "description": "Scroll to ABEL'S",
+      "delay": 1000
+    },
+    {
+      "action": "hover",
+      "selector": ".text-2xl",
+      "description": "Hover over ABEL'S",
+      "delay": 500
+    },
+    {
+      "action": "click",
+      "selector": ".text-2xl",
+      "description": "Click ABEL'S",
+      "options": {
+        "waitForSelector": true
+      },
+      "delay": 2000
+    },
+    {
+      "action": "screenshot",
+      "value": "demo-final.png",
+      "description": "Take final screenshot"
+    }
+  ]
+}

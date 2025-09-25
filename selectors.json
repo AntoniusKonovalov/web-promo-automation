@@ -1,0 +1,136 @@
+{
+  "url": "https://your-business.net/he",
+  "timestamp": "2025-09-25T10:44:17.161Z",
+  "elements": [
+    {
+      "tag": "button",
+      "text": "עברית",
+      "selector": "[data-slot=\"button\"]",
+      "priority": 1,
+      "type": "data-attribute",
+      "position": {
+        "x": 510,
+        "y": 18,
+        "width": 79,
+        "height": 32
+      }
+    },
+    {
+      "tag": "button",
+      "text": "קבע תור",
+      "selector": ".btn-primary.text-xs",
+      "priority": 3,
+      "type": "class",
+      "position": {
+        "x": 394,
+        "y": 16,
+        "width": 85,
+        "height": 35
+      }
+    },
+    {
+      "tag": "button",
+      "text": "SCHEDULE NOW",
+      "selector": ".btn-primary.w-full",
+      "priority": 3,
+      "type": "class",
+      "position": {
+        "x": 569,
+        "y": 4693,
+        "width": 358,
+        "height": 55
+      }
+    },
+    {
+      "tag": "a",
+      "text": "ABEL'S",
+      "selector": ".text-2xl",
+      "priority": 3,
+      "type": "class",
+      "position": {
+        "x": 1583,
+        "y": 18,
+        "width": 55,
+        "height": 32
+      }
+    },
+    {
+      "tag": "button",
+      "text": "קבע עכשיו",
+      "selector": "text=קבע עכשיו",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 876,
+        "y": 707,
+        "width": 155,
+        "height": 55
+      }
+    },
+    {
+      "tag": "a",
+      "text": "שירותים",
+      "selector": "text=שירותים",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 795,
+        "y": 24,
+        "width": 49,
+        "height": 20
+      }
+    },
+    {
+      "tag": "a",
+      "text": "אודות",
+      "selector": "text=אודות",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 761,
+        "y": 24,
+        "width": 34,
+        "height": 20
+      }
+    },
+    {
+      "tag": "a",
+      "text": "צוות",
+      "selector": "text=צוות",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 704,
+        "y": 24,
+        "width": 25,
+        "height": 20
+      }
+    },
+    {
+      "tag": "a",
+      "text": "צור קשר",
+      "selector": "text=צור קשר",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 621,
+        "y": 24,
+        "width": 51,
+        "height": 20
+      }
+    },
+    {
+      "tag": "a",
+      "text": "Sign In",
+      "selector": "text=Sign In",
+      "priority": 4,
+      "type": "text",
+      "position": {
+        "x": 302,
+        "y": 24,
+        "width": 60,
+        "height": 20
+      }
+    }
+  ]
+}

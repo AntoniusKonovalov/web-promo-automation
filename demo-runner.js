@@ -69,21 +69,44 @@ async function runDemo(options) {
     throw new Error('Base URL must be provided via config or --url option');
   }
 
+  // Create videos directory if it doesn't exist
+  const videosDir = 'videos';
+  if (!fs.existsSync(videosDir)) {
+    fs.mkdirSync(videosDir);
+  }
+
+  // Generate timestamp-based filename if not specified
+  if (options.output === 'demo-output.webm') {
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-').split('.')[0];
+    const configName = path.basename(options.config, path.extname(options.config));
+    options.output = path.join(videosDir, `${configName}_${timestamp}.webm`);
+  } else if (!options.output.includes('/') && !options.output.includes('\\')) {
+    // If custom name but no path, put it in videos folder
+    options.output = path.join(videosDir, options.output);
+  }
+
   console.log(chalk.green(`📁 Config: ${options.config}`));
   console.log(chalk.green(`🌐 URL: ${baseUrl}`));
   console.log(chalk.green(`📹 Output: ${options.output}`));
 
   const browser = await chromium.launch({
     headless: options.headless,
-    slowMo: parseInt(options.slowMo)
+    slowMo: parseInt(options.slowMo),
+    args: [
+      '--start-maximized',
+      '--disable-web-security',
+      '--disable-features=VizDisplayCompositor'
+    ]
   });
 
   const context = await browser.newContext({
     recordVideo: {
-      dir: path.dirname(path.resolve(options.output)),
+      dir: 'videos',
       size: config.video?.size || { width: 1920, height: 1080 }
     },
-    viewport: config.viewport || { width: 1920, height: 1080 }
+    viewport: config.viewport || { width: 1920, height: 1080 },
+    screen: { width: 1920, height: 1080 },
+    deviceScaleFactor: 1
   });
 
   const page = await context.newPage();
@@ -105,14 +128,19 @@ async function runDemo(options) {
     console.log(chalk.green('✅ Demo completed successfully!'));
 
   } finally {
+    // Get the video path before closing context
+    const video = page.video();
+
     await context.close();
     await browser.close();
 
-    // Move the recorded video to the desired output location
-    const recordedVideos = await context.pages()[0].video()?.path();
-    if (recordedVideos && fs.existsSync(recordedVideos)) {
-      fs.renameSync(recordedVideos, options.output);
-      console.log(chalk.green(`📹 Video saved: ${options.output}`));
+    // Rename the video file to our desired name
+    if (video) {
+      const videoPath = await video.path();
+      if (videoPath && fs.existsSync(videoPath)) {
+        fs.renameSync(videoPath, options.output);
+        console.log(chalk.green(`📹 Video saved: ${options.output}`));
+      }
     }
   }
 }
@@ -139,7 +167,41 @@ async function executeStep(page, step, baseUrl) {
 
     case 'scroll':
       if (selector) {
-        await page.locator(selector).scrollIntoView();
+        await page.locator(selector).scrollIntoViewIfNeeded();
+      } else if (value?.smooth) {
+        // Smooth continuous scrolling
+        await page.evaluate(({ x = 0, y = 500, duration = 1000 }) => {
+          return new Promise((resolve) => {
+            const startY = window.scrollY;
+            const targetY = startY + y;
+            const startX = window.scrollX;
+            const targetX = startX + x;
+            const startTime = performance.now();
+
+            function smoothScroll(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+
+              // Easing function for smooth animation
+              const easeInOutQuad = progress < 0.5
+                ? 2 * progress * progress
+                : -1 + (4 - 2 * progress) * progress;
+
+              const currentY = startY + (targetY - startY) * easeInOutQuad;
+              const currentX = startX + (targetX - startX) * easeInOutQuad;
+
+              window.scrollTo(currentX, currentY);
+
+              if (progress < 1) {
+                requestAnimationFrame(smoothScroll);
+              } else {
+                resolve();
+              }
+            }
+
+            requestAnimationFrame(smoothScroll);
+          });
+        }, { x: value?.x, y: value?.y, duration: value?.duration });
       } else {
         await page.evaluate(({ x = 0, y = 500 }) => {
           window.scrollBy(x, y);
@@ -171,6 +233,34 @@ async function executeStep(page, step, baseUrl) {
       } else if (selector) {
         await page.waitForSelector(selector, { timeout: 10000 });
       }
+      break;
+
+    case 'continuous-scroll':
+      // Continuous scrolling to bottom of page
+      await page.evaluate(({ duration = 10000, speed = 1 }) => {
+        return new Promise((resolve) => {
+          const startTime = performance.now();
+          const startY = window.scrollY;
+
+          function continuousScroll() {
+            const elapsed = performance.now() - startTime;
+            const progress = elapsed / duration;
+
+            if (progress >= 1) {
+              resolve();
+              return;
+            }
+
+            // Smooth continuous scrolling
+            const scrollAmount = speed * 2; // pixels per frame
+            window.scrollBy(0, scrollAmount);
+
+            requestAnimationFrame(continuousScroll);
+          }
+
+          requestAnimationFrame(continuousScroll);
+        });
+      }, { duration: value?.duration || 15000, speed: value?.speed || 1 });
       break;
 
     default:

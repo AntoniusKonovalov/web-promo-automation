@@ -27,11 +27,19 @@ class SelectorHelper {
 
         // Try unique class combinations
         if (element.className) {
-          const classes = element.className.split(' ').filter(c => c.trim());
+          const classes = element.className.split(' ')
+            .filter(c => c.trim())
+            .filter(c => /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(c)); // Only valid CSS class names
+
           for (let i = 1; i <= classes.length; i++) {
-            const classSelector = '.' + classes.slice(0, i).join('.');
-            if (document.querySelectorAll(classSelector).length === 1) {
-              return { selector: classSelector, priority: 3, type: 'class' };
+            try {
+              const classSelector = '.' + classes.slice(0, i).join('.');
+              if (document.querySelectorAll(classSelector).length === 1) {
+                return { selector: classSelector, priority: 3, type: 'class' };
+              }
+            } catch (e) {
+              // Skip invalid selectors
+              continue;
             }
           }
         }
@@ -80,8 +88,10 @@ class SelectorHelper {
       function generateSimpleSelector(element) {
         if (element.id) return `#${element.id}`;
         if (element.className) {
-          const firstClass = element.className.split(' ')[0];
-          return `.${firstClass}`;
+          const firstClass = element.className.split(' ')
+            .filter(c => c.trim())
+            .find(c => /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(c));
+          if (firstClass) return `.${firstClass}`;
         }
         return element.tagName.toLowerCase();
       }
