@@ -1,0 +1,33 @@
+{
+  "name": "web-promo-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "demo": "node demo-runner.js",
+    "scan": "node demo-runner.js scan",
+    "inspect": "node demo-runner.js inspect",
+    "generate": "node demo-runner.js generate"
+  },
+  "bin": {
+    "demo-runner": "./demo-runner.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AntoniusKonovalov/web-promo-automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AntoniusKonovalov/web-promo-automation/issues"
+  },
+  "homepage": "https://github.com/AntoniusKonovalov/web-promo-automation#readme",
+  "dependencies": {
+    "@playwright/test": "^1.55.1",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.1",
+    "playwright": "^1.55.1"
+  }
+}
